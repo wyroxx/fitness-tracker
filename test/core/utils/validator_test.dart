@@ -29,5 +29,11 @@ void main() {
       );
       expect(validator.validatePassword('  password1  '), isNull);
     });
+
+    test('validates name and trims surrounding spaces', () {
+      expect(validator.validateName(null), 'Name is required');
+      expect(validator.validateName('   '), 'Name is required');
+      expect(validator.validateName('  Alex  '), isNull);
+    });
   });
 }

@@ -33,4 +33,12 @@ class Validator {
     }
     return null;
   }
+
+  String? validateName(String? name) {
+    final value = name?.trim() ?? '';
+    if (value.isEmpty) {
+      return 'Name is required';
+    }
+    return null;
+  }
 }

@@ -86,13 +86,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       hintText: 'Name',
                       obscureText: false,
                       controller: _nameController,
-                      validator: (name) {
-                        final value = name?.trim() ?? '';
-                        if (value.isEmpty) {
-                          return 'Name is required';
-                        }
-                        return null;
-                      },
+                      validator: ref.read(validatorProvider).validateName,
                       keyboardType: TextInputType.text,
                     ),
                     const SizedBox(height: 10),
