@@ -26,6 +26,10 @@ Flutter app for recording workouts, managing exercise sets, and tracking persona
   <img src="assets/readme/demo.gif" width="320" />
 </p>
 
+## Download
+
+[Download Android APK](https://github.com/wyroxx/fitness-tracker/releases/download/v1.0.0/app-release.apk)
+
 ## Features
 
 - Email/password authentication with persisted access and refresh tokens.
