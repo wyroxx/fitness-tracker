@@ -13,14 +13,20 @@ import '../features/trainings/presentation/trainings_page.dart';
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final authStatus = ref.watch(authControllerProvider);
+  final refreshNotifier = _RouterRefreshNotifier();
+  ref.onDispose(refreshNotifier.dispose);
+  ref.listen<AuthStatus>(authControllerProvider, (_, _) {
+    refreshNotifier.refresh();
+  });
 
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/login',
+    refreshListenable: refreshNotifier,
 
     redirect: (context, state) {
       final location = state.matchedLocation;
+      final authStatus = ref.read(authControllerProvider);
 
       if (authStatus == AuthStatus.loading) {
         return null;
@@ -101,3 +107,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
+
+class _RouterRefreshNotifier extends ChangeNotifier {
+  void refresh() => notifyListeners();
+}

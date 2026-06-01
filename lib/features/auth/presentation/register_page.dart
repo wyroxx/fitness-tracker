@@ -5,6 +5,7 @@ import 'package:fitness_tracker/core/ui/primary_text_field.dart';
 import 'package:fitness_tracker/core/ui/snack_bar.dart';
 import 'package:fitness_tracker/core/utils/validator.dart';
 import 'package:fitness_tracker/features/auth/presentation/auth_controller.dart';
+import 'package:fitness_tracker/features/auth/presentation/auth_ui_events.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,14 +26,17 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   Future<void> _register() async {
     final isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) return;
+
+    final authController = ref.read(authControllerProvider.notifier);
+    final authUiEvents = ref.read(authUiEventsProvider.notifier);
+
     try {
-      await ref
-          .read(authControllerProvider.notifier)
-          .register(
-            name: _nameController.text.trim(),
-            email: _emailController.text.trim(),
-            password: _passwordController.text.trim(),
-          );
+      await authController.register(
+        name: _nameController.text.trim(),
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
+      );
+      authUiEvents.showRegistrationSuccess();
       if (mounted) {
         context.go('/login');
       }

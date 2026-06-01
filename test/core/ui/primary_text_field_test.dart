@@ -1,5 +1,6 @@
 import 'package:fitness_tracker/core/ui/primary_text_field.dart';
 import 'package:fitness_tracker/core/utils/validator.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,7 +34,7 @@ void main() {
     controller.dispose();
   });
 
-  testWidgets('uses obscure text for password fields', (tester) async {
+  testWidgets('toggles obscure text for password fields', (tester) async {
     final controller = TextEditingController();
 
     await tester.pumpWidget(
@@ -50,6 +51,37 @@ void main() {
 
     final editableText = tester.widget<EditableText>(find.byType(EditableText));
     expect(editableText.obscureText, isTrue);
+    expect(find.byIcon(CupertinoIcons.eye_slash), findsOneWidget);
+
+    await tester.tap(find.byIcon(CupertinoIcons.eye_slash));
+    await tester.pump();
+
+    final visibleText = tester.widget<EditableText>(find.byType(EditableText));
+    expect(visibleText.obscureText, isFalse);
+    expect(find.byIcon(CupertinoIcons.eye), findsOneWidget);
+
+    controller.dispose();
+  });
+
+  testWidgets('does not show password toggle for regular fields', (
+    tester,
+  ) async {
+    final controller = TextEditingController();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: PrimaryTextField(
+            hintText: 'Email',
+            obscureText: false,
+            controller: controller,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byIcon(CupertinoIcons.eye), findsNothing);
+    expect(find.byIcon(CupertinoIcons.eye_slash), findsNothing);
 
     controller.dispose();
   });
