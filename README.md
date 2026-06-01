@@ -67,8 +67,11 @@ test/                  Unit and widget tests
 
 ## Configuration
 
-The app expects a REST API. By default it uses:
+The app expects a compatible REST API.
 
+Backend repository: https://github.com/wyroxx/fitness-tracker-backend
+
+By default, the app uses:
 ```text
 http://localhost:8080
 ```
@@ -76,13 +79,7 @@ http://localhost:8080
 Override it with `API_BASE_URL`:
 
 ```bash
-flutter run --dart-define=API_BASE_URL=http://localhost:8080
-```
-
-For release builds:
-
-```bash
-flutter build web --release --dart-define=API_BASE_URL=https://your-api.example.com
+flutter run --dart-define=API_BASE_URL=https://fitness-tracker-backend-jxxn.onrender.com
 ```
 
 ## API Contract
@@ -112,11 +109,19 @@ Install dependencies:
 flutter pub get
 ```
 
-Run the app:
+Run the app with local backend:
 
 ```bash
 flutter run --dart-define=API_BASE_URL=http://localhost:8080
 ```
+
+Using the deployed version:
+
+```bash
+flutter run --dart-define=API_BASE_URL=https://fitness-tracker-backend-jxxn.onrender.com
+```
+
+Note: the deployed backend runs on free-tier hosting, so the first request after inactivity can take a few seconds due to cold start.
 
 Run checks:
 
@@ -129,7 +134,7 @@ flutter test
 Build web:
 
 ```bash
-flutter build web --release --dart-define=API_BASE_URL=https://your-api.example.com
+flutter build web --release --dart-define=API_BASE_URL=https://fitness-tracker-backend-jxxn.onrender.com
 ```
 
 ## Testing
