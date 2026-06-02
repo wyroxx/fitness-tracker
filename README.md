@@ -147,10 +147,23 @@ Current tests cover:
 
 - API exception mapping
 - Date formatting
-- Token response parsing
-- Training model serialization/parsing
-- Profile stats parsing
-- Primary button widget behavior
+- Field validation rules
+- Auth request and token models
+- Exercise, profile, and training model parsing/serialization
+- Repository behavior with a fake Dio adapter
+- Primary button, primary text field, and error state widget behavior
+
+Run the test suite:
+
+```bash
+flutter test
+```
+
+Generate coverage:
+
+```bash
+flutter test --coverage
+```
 
 ## Current Status
 
