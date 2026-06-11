@@ -14,7 +14,7 @@ class TrainingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final trainingsAsync = ref.watch(trainingsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('My Trainings')),
+      appBar: AppBar(title: const Text('My Trainings'), centerTitle: true),
       body: trainingsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => AppErrorState(
