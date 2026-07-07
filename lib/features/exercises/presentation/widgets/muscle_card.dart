@@ -1,3 +1,4 @@
+import 'package:fitness_tracker/app/theme/app_text_styles.dart';
 import 'package:fitness_tracker/features/trainings/data/models/workout_session.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -47,13 +48,7 @@ class MuscleCard extends StatelessWidget {
                 height: size * 0.55,
               ),
               const SizedBox(height: 4),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              Text(title, style: AppTextStyles.sectionTitlePlain),
             ],
           ),
         ),

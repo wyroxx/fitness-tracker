@@ -1,4 +1,3 @@
-import 'package:fitness_tracker/app/theme/app_colors.dart';
 import 'package:fitness_tracker/app/theme/app_text_styles.dart';
 import 'package:fitness_tracker/core/ui/primary_button.dart';
 import 'package:fitness_tracker/core/ui/primary_text_field.dart';
@@ -73,7 +72,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                     TextSpan(text: "Let's get started!\nSign "),
                     TextSpan(
                       text: 'up',
-                      style: TextStyle(color: AppColors.primary),
+                      style: AppTextStyles.screenTitleAccent,
                     ),
                   ],
                 ),
@@ -126,18 +125,14 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                 children: [
                   const Text(
                     'Already registered?',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                    style: AppTextStyles.bodyPlain,
                   ),
                   const SizedBox(width: 6),
                   GestureDetector(
                     onTap: () => context.go('/login'),
                     child: const Text(
                       'Sign in',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.primary,
-                      ),
+                      style: AppTextStyles.bodyPrimary,
                     ),
                   ),
                 ],

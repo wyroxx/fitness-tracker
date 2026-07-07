@@ -1,3 +1,4 @@
+import 'package:fitness_tracker/app/theme/app_text_styles.dart';
 import 'package:fitness_tracker/features/workout_editor/presentation/workout_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -37,17 +38,8 @@ class ExerciseCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                Text(
-                  description,
-                  style: const TextStyle(fontSize: 15, color: Colors.black45),
-                ),
+                Text(title, style: AppTextStyles.itemTitle),
+                Text(description, style: AppTextStyles.bodyHint),
               ],
             ),
           ),

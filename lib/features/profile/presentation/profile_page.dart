@@ -96,21 +96,10 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                 ),
                 const SizedBox(height: 12),
                 Text(profileData.user.name, style: AppTextStyles.sectionTitle),
-                const Text(
-                  'Total workouts',
-                  style: TextStyle(
-                    fontSize: 20,
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+                const Text('Total workouts', style: AppTextStyles.statLabel),
                 Text(
                   profileData.stats.totalWorkouts.toString(),
-                  style: const TextStyle(
-                    fontSize: 24,
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: AppTextStyles.statValue,
                 ),
                 const Spacer(),
                 const Text(
@@ -134,11 +123,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                     textAlign: TextAlign.start,
                     maxLines: 6,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 15,
-                    ),
+                    style: AppTextStyles.button,
                   ),
                 ),
                 AskButton(
@@ -152,11 +137,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                     onPressed: _logout,
                     child: const Text(
                       'Log out',
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: AppTextStyles.bodyPrimary,
                     ),
                   ),
                 ),

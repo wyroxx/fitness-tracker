@@ -1,4 +1,5 @@
 import 'package:fitness_tracker/app/theme/app_colors.dart';
+import 'package:fitness_tracker/app/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class AskButton extends StatelessWidget {
@@ -32,7 +33,7 @@ class AskButton extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 isLoading ? 'Generating...' : 'Ask AI again',
-                style: const TextStyle(color: AppColors.primary, fontSize: 13),
+                style: AppTextStyles.smallAction,
               ),
             ],
           ),

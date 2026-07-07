@@ -111,8 +111,7 @@ class _SetsDialogState extends State<_SetsDialog> {
                   onPressed: canAddSet ? _addSet : null,
                   child: Text(
                     'Add set',
-                    style: TextStyle(
-                      fontSize: 15,
+                    style: AppTextStyles.textButton.copyWith(
                       color: canAddSet ? AppColors.primary : Colors.black38,
                     ),
                   ),

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:fitness_tracker/app/theme/app_colors.dart';
+import 'package:fitness_tracker/app/theme/app_text_styles.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -153,14 +154,7 @@ class _AppToastState extends State<_AppToast>
                   ),
                   const SizedBox(width: 16),
                   Expanded(
-                    child: Text(
-                      widget.message,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
-                    ),
+                    child: Text(widget.message, style: AppTextStyles.toast),
                   ),
                 ],
               ),

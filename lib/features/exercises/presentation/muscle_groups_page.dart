@@ -1,3 +1,4 @@
+import 'package:fitness_tracker/app/theme/app_text_styles.dart';
 import 'package:fitness_tracker/core/ui/app_empty_state.dart';
 import 'package:fitness_tracker/core/ui/app_error_state.dart';
 import 'package:fitness_tracker/features/exercises/data/muscle_groups_repository_impl.dart';
@@ -33,7 +34,7 @@ class MuscleGroupsPage extends ConsumerWidget {
               padding: EdgeInsets.symmetric(horizontal: 45, vertical: 16),
               child: Text(
                 'Muscle groups',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                style: AppTextStyles.sectionTitlePlain,
               ),
             ),
             Expanded(

@@ -1,4 +1,5 @@
 import 'package:fitness_tracker/app/theme/app_colors.dart';
+import 'package:fitness_tracker/app/theme/app_text_styles.dart';
 import 'package:fitness_tracker/features/trainings/data/models/workout_session.dart';
 import 'package:fitness_tracker/features/trainings/data/models/workout_set.dart';
 import 'package:flutter/material.dart';
@@ -23,11 +24,7 @@ class WorkoutSessionSummaryCard extends StatelessWidget {
         children: [
           Text(
             '${session.exerciseTitle} x${session.sets.length}',
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-            ),
+            style: AppTextStyles.itemTitlePrimary,
           ),
           const SizedBox(height: 4),
           for (int i = 0; i < session.sets.length; i++)
@@ -35,11 +32,7 @@ class WorkoutSessionSummaryCard extends StatelessWidget {
               padding: EdgeInsets.only(top: i == 0 ? 0 : 4),
               child: Text(
                 'Set ${i + 1}: ${_formatSet(session.sets[i])}',
-                style: const TextStyle(
-                  color: AppColors.hint,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                ),
+                style: AppTextStyles.captionHint,
               ),
             ),
         ],

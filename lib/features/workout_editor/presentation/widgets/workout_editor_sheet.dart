@@ -102,7 +102,7 @@ class _WorkoutEditorSheetState extends ConsumerState<WorkoutEditorSheet> {
       padding: EdgeInsets.only(bottom: keyboardBottomInset),
       child: SizedBox(
         width: double.infinity,
-        height: MediaQuery.of(context).size.height * 0.5,
+        height: MediaQuery.of(context).size.height * 0.45,
         child: Column(
           children: [
             Container(
@@ -114,10 +114,7 @@ class _WorkoutEditorSheetState extends ConsumerState<WorkoutEditorSheet> {
                 borderRadius: BorderRadius.circular(4),
               ),
             ),
-            const Text(
-              'New workout',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
-            ),
+            const Text('New workout', style: AppTextStyles.modalTitle),
             const SizedBox(height: 18),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32),
@@ -125,13 +122,10 @@ class _WorkoutEditorSheetState extends ConsumerState<WorkoutEditorSheet> {
                 height: 44,
                 child: TextField(
                   controller: _titleController,
-                  style: const TextStyle(fontSize: 18),
+                  style: AppTextStyles.input,
                   decoration: InputDecoration(
                     hintText: 'Enter title',
-                    hintStyle: const TextStyle(
-                      color: AppColors.hint,
-                      fontSize: 18,
-                    ),
+                    hintStyle: AppTextStyles.inputHint,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -178,7 +172,7 @@ class _WorkoutEditorSheetState extends ConsumerState<WorkoutEditorSheet> {
                   onPressed: _isSaving ? null : _addExercise,
                   child: const Text(
                     'Add exercise',
-                    style: TextStyle(fontSize: 15),
+                    style: AppTextStyles.textButton,
                   ),
                 ),
                 const SizedBox(width: 50),

@@ -1,4 +1,3 @@
-import 'package:fitness_tracker/app/theme/app_colors.dart';
 import 'package:fitness_tracker/app/theme/app_text_styles.dart';
 import 'package:fitness_tracker/core/ui/adaptive_dialog.dart';
 import 'package:fitness_tracker/core/ui/snack_bar.dart';
@@ -105,13 +104,7 @@ class _TrainingCardState extends ConsumerState<TrainingCard> {
                     widget.training.title,
                     style: AppTextStyles.sectionTitle,
                   ),
-                  Text(
-                    widget.training.date,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
+                  Text(widget.training.date, style: AppTextStyles.date),
                 ],
               ),
               ...List.generate(
