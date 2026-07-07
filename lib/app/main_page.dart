@@ -35,44 +35,48 @@ class MainPage extends StatelessWidget {
             ),
           ],
         ),
-        child: ClipRRect(
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(24),
-            topRight: Radius.circular(24),
-          ),
-          child: BottomNavigationBar(
-            currentIndex: navigationShell.currentIndex,
-            onTap: _onTap,
-            showSelectedLabels: false,
-            showUnselectedLabels: false,
-            items: [
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset(
-                  'assets/images/list.svg',
-                  width: 30,
-                  height: 30,
-                ),
-                activeIcon: SvgPicture.asset(
-                  'assets/images/list.svg',
-                  width: 30,
-                  height: 30,
-                  colorFilter: const ColorFilter.mode(
-                    AppColors.primary,
-                    BlendMode.srcIn,
+        child: SafeArea(
+          top: false,
+          minimum: const EdgeInsets.only(bottom: 8),
+          child: ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(24),
+              topRight: Radius.circular(24),
+            ),
+            child: BottomNavigationBar(
+              currentIndex: navigationShell.currentIndex,
+              onTap: _onTap,
+              showSelectedLabels: false,
+              showUnselectedLabels: false,
+              items: [
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    'assets/images/list.svg',
+                    width: 30,
+                    height: 30,
                   ),
+                  activeIcon: SvgPicture.asset(
+                    'assets/images/list.svg',
+                    width: 30,
+                    height: 30,
+                    colorFilter: const ColorFilter.mode(
+                      AppColors.primary,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  label: 'Trainings',
                 ),
-                label: 'Trainings',
-              ),
-              const BottomNavigationBarItem(
-                icon: Icon(Icons.person_rounded, size: 32),
-                activeIcon: Icon(
-                  Icons.person_rounded,
-                  size: 32,
-                  color: AppColors.primary,
+                const BottomNavigationBarItem(
+                  icon: Icon(Icons.person_rounded, size: 32),
+                  activeIcon: Icon(
+                    Icons.person_rounded,
+                    size: 32,
+                    color: AppColors.primary,
+                  ),
+                  label: 'Profile',
                 ),
-                label: 'Profile',
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

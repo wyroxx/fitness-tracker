@@ -13,9 +13,9 @@ final refreshDioProvider = Provider<Dio>((ref) {
         'API_BASE_URL',
         defaultValue: 'http://localhost:8080',
       ),
-      connectTimeout: const Duration(seconds: 8),
-      receiveTimeout: const Duration(seconds: 8),
-      sendTimeout: const Duration(seconds: 8),
+      connectTimeout: const Duration(seconds: 25),
+      receiveTimeout: const Duration(seconds: 25),
+      sendTimeout: const Duration(seconds: 25),
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',

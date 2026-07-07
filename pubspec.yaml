@@ -51,6 +51,10 @@ flutter_native_splash:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/InterVariable.ttf
   assets:
     - assets/images/list.svg
     - assets/images/back.png

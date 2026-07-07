@@ -10,6 +10,7 @@ Future<void> showModal(BuildContext context) async {
     backgroundColor: AppColors.surface,
     barrierColor: Colors.black.withValues(alpha: 0.33),
     useRootNavigator: true,
+    isScrollControlled: true,
     builder: (context) => const WorkoutEditorSheet(),
   );
 }
