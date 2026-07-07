@@ -19,6 +19,8 @@ class ExercisesPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final exercisesAsync = ref.watch(exercisesProvider(muscleGroupId));
+    final bottomSafeArea = MediaQuery.paddingOf(context).bottom;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
@@ -39,6 +41,7 @@ class ExercisesPage extends ConsumerWidget {
           child: exercises.isEmpty
               ? const AppEmptyState(title: 'No exercises found')
               : ListView.separated(
+                  padding: EdgeInsets.only(bottom: 24 + bottomSafeArea),
                   itemBuilder: (context, index) => ExerciseCard(
                     title: exercises[index].name,
                     id: exercises[index].id,

@@ -95,6 +95,7 @@ class _WorkoutEditorSheetState extends ConsumerState<WorkoutEditorSheet> {
   Widget build(BuildContext context) {
     final canSave = _sessions.isNotEmpty && !_isSaving;
     final keyboardBottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final bottomSafeArea = MediaQuery.paddingOf(context).bottom;
 
     return AnimatedPadding(
       duration: const Duration(milliseconds: 250),
@@ -185,7 +186,7 @@ class _WorkoutEditorSheetState extends ConsumerState<WorkoutEditorSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 30),
+            SizedBox(height: 30 + bottomSafeArea),
           ],
         ),
       ),
