@@ -35,19 +35,16 @@ flutter_launcher_icons:
   web:
     generate: true
     image_path: "assets/images/biceps_splash.png"
-  windows:
-    generate: true
-    image_path: "assets/images/biceps_splash.png"
-    icon_size: 48
-  macos:
-    generate: true
-    image_path: "assets/images/biceps_splash.png"
 
 flutter_native_splash:
   image: assets/images/biceps_splash.png
   color: "#ffffff"
+
   android_12:
     image: assets/images/biceps_splash_12.png
+
+  web: true
+  web_image_mode: center
 
 flutter:
   uses-material-design: true

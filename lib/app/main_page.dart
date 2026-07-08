@@ -35,19 +35,25 @@ class MainPage extends StatelessWidget {
             ),
           ],
         ),
-        child: SafeArea(
-          top: false,
-          minimum: const EdgeInsets.only(bottom: 8),
-          child: ClipRRect(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(24),
-              topRight: Radius.circular(24),
+        child: ClipRRect(
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(24),
+            topRight: Radius.circular(24),
+          ),
+          child: Theme(
+            data: Theme.of(context).copyWith(
+              highlightColor: Colors.transparent,
+              splashColor: Colors.black.withValues(alpha: 0.12),
             ),
             child: BottomNavigationBar(
+              type: BottomNavigationBarType.fixed,
+              backgroundColor: AppColors.surface,
               currentIndex: navigationShell.currentIndex,
               onTap: _onTap,
               showSelectedLabels: false,
               showUnselectedLabels: false,
+              selectedFontSize: 0,
+              unselectedFontSize: 0,
               items: [
                 BottomNavigationBarItem(
                   icon: SvgPicture.asset(
