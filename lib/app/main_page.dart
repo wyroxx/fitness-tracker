@@ -1,4 +1,5 @@
 import 'package:fitness_tracker/app/theme/app_colors.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +18,7 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobileWeb = kIsWeb && MediaQuery.sizeOf(context).shortestSide < 600;
     return Scaffold(
       body: navigationShell,
       backgroundColor: AppColors.background,
@@ -43,45 +45,48 @@ class MainPage extends StatelessWidget {
           child: Theme(
             data: Theme.of(context).copyWith(
               highlightColor: Colors.transparent,
-              splashColor: Colors.black.withValues(alpha: 0.12),
+              splashColor: Colors.transparent,
             ),
-            child: BottomNavigationBar(
-              type: BottomNavigationBarType.fixed,
-              backgroundColor: AppColors.surface,
-              currentIndex: navigationShell.currentIndex,
-              onTap: _onTap,
-              showSelectedLabels: false,
-              showUnselectedLabels: false,
-              selectedFontSize: 0,
-              unselectedFontSize: 0,
-              items: [
-                BottomNavigationBarItem(
-                  icon: SvgPicture.asset(
-                    'assets/images/list.svg',
-                    width: 30,
-                    height: 30,
-                  ),
-                  activeIcon: SvgPicture.asset(
-                    'assets/images/list.svg',
-                    width: 30,
-                    height: 30,
-                    colorFilter: const ColorFilter.mode(
-                      AppColors.primary,
-                      BlendMode.srcIn,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: isMobileWeb ? 20 : 0),
+              child: BottomNavigationBar(
+                type: BottomNavigationBarType.fixed,
+                backgroundColor: AppColors.surface,
+                currentIndex: navigationShell.currentIndex,
+                onTap: _onTap,
+                showSelectedLabels: false,
+                showUnselectedLabels: false,
+                selectedFontSize: 0,
+                unselectedFontSize: 0,
+                items: [
+                  BottomNavigationBarItem(
+                    icon: SvgPicture.asset(
+                      'assets/images/list.svg',
+                      width: 30,
+                      height: 30,
                     ),
+                    activeIcon: SvgPicture.asset(
+                      'assets/images/list.svg',
+                      width: 30,
+                      height: 30,
+                      colorFilter: const ColorFilter.mode(
+                        AppColors.primary,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                    label: 'Trainings',
                   ),
-                  label: 'Trainings',
-                ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.person_rounded, size: 32),
-                  activeIcon: Icon(
-                    Icons.person_rounded,
-                    size: 32,
-                    color: AppColors.primary,
+                  const BottomNavigationBarItem(
+                    icon: Icon(Icons.person_rounded, size: 32),
+                    activeIcon: Icon(
+                      Icons.person_rounded,
+                      size: 32,
+                      color: AppColors.primary,
+                    ),
+                    label: 'Profile',
                   ),
-                  label: 'Profile',
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

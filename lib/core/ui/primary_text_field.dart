@@ -9,6 +9,9 @@ class PrimaryTextField extends StatefulWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
+  final Iterable<String>? autofillHints;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onFieldSubmitted;
 
   const PrimaryTextField({
     super.key,
@@ -17,6 +20,9 @@ class PrimaryTextField extends StatefulWidget {
     required this.controller,
     this.validator,
     this.keyboardType,
+    this.autofillHints,
+    this.textInputAction,
+    this.onFieldSubmitted,
   });
 
   @override
@@ -40,6 +46,11 @@ class _PrimaryTextFieldState extends State<PrimaryTextField> {
       cursorColor: AppColors.primary,
       obscureText: _isObscured,
       keyboardType: widget.keyboardType,
+      autofillHints: widget.autofillHints,
+      textInputAction: widget.textInputAction,
+      onFieldSubmitted: widget.onFieldSubmitted,
+      autocorrect: !widget.obscureText,
+      enableSuggestions: !widget.obscureText,
       style: AppTextStyles.body.copyWith(height: 1.0),
       textAlignVertical: TextAlignVertical.center,
       decoration: InputDecoration(

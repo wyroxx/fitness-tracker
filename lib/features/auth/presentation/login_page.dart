@@ -6,6 +6,7 @@ import 'package:fitness_tracker/core/utils/validator.dart';
 import 'package:fitness_tracker/features/auth/presentation/auth_controller.dart';
 import 'package:fitness_tracker/features/auth/presentation/auth_ui_events.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -55,8 +56,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           .read(authControllerProvider.notifier)
           .login(
             email: _emailController.text.trim(),
-            password: _passwordController.text.trim(),
+            password: _passwordController.text,
           );
+      TextInput.finishAutofillContext();
       if (mounted) {
         context.go('/trainings');
       }
@@ -100,35 +102,45 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 style: AppTextStyles.screenTitle,
               ),
               const SizedBox(height: 20),
-              Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    PrimaryTextField(
-                      hintText: 'Email',
-                      obscureText: false,
-                      controller: _emailController,
-                      validator: ref.read(validatorProvider).validateEmail,
-                      keyboardType: TextInputType.emailAddress,
-                    ),
-                    const SizedBox(height: 10),
-                    PrimaryTextField(
-                      hintText: 'Password',
-                      obscureText: true,
-                      controller: _passwordController,
-                      validator: ref.read(validatorProvider).validatePassword,
-                      keyboardType: TextInputType.text,
-                    ),
-                    const SizedBox(height: 10),
-                    PrimaryButton(
-                      text: isLoading ? 'Signing in...' : 'Sign in',
-                      width: double.infinity,
-                      height: 46,
-                      onPressed: _login,
-                      isEnabled: !isLoading,
-                    ),
-                  ],
+              AutofillGroup(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      PrimaryTextField(
+                        hintText: 'Email',
+                        obscureText: false,
+                        controller: _emailController,
+                        validator: ref.read(validatorProvider).validateEmail,
+                        keyboardType: TextInputType.emailAddress,
+                        autofillHints: const [
+                          AutofillHints.username,
+                          AutofillHints.email,
+                        ],
+                        textInputAction: TextInputAction.next,
+                      ),
+                      const SizedBox(height: 10),
+                      PrimaryTextField(
+                        hintText: 'Password',
+                        obscureText: true,
+                        controller: _passwordController,
+                        validator: ref.read(validatorProvider).validatePassword,
+                        keyboardType: TextInputType.visiblePassword,
+                        autofillHints: const [AutofillHints.password],
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _login(),
+                      ),
+                      const SizedBox(height: 10),
+                      PrimaryButton(
+                        text: isLoading ? 'Signing in...' : 'Sign in',
+                        width: double.infinity,
+                        height: 46,
+                        onPressed: _login,
+                        isEnabled: !isLoading,
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const Spacer(),
