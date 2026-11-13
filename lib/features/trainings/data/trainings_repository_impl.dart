@@ -28,14 +28,14 @@ class TrainingsRepositoryImpl implements TrainingsRepository {
   @override
   Future<List<Training>> getTrainings() async {
     try {
-      final response = await _dio.get<Map<String, dynamic>>('/trainings');
+      final response = await _dio.get<List<dynamic>>('/trainings');
       final data = response.data;
 
       if (data == null) {
         return [];
       }
 
-      final items = data['items'] as List<dynamic>? ?? [];
+      final items = data;
       _logger.i('Parsed ${items.length} trainings for current user');
       return items
           .map((json) => Training.fromJson(json as Map<String, dynamic>))

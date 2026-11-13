@@ -19,6 +19,7 @@ class WorkoutEditorSheet extends ConsumerStatefulWidget {
 }
 
 class _WorkoutEditorSheetState extends ConsumerState<WorkoutEditorSheet> {
+  final _startedAt = DateTime.now().toUtc();
   final _titleController = TextEditingController();
   final List<WorkoutSession> _sessions = [];
 
@@ -54,6 +55,7 @@ class _WorkoutEditorSheetState extends ConsumerState<WorkoutEditorSheet> {
     final title = _titleController.text.trim();
     final request = CreateTrainingRequest(
       title: title.isEmpty ? 'New workout' : title,
+      startedAt: _startedAt,
       sessions: List.unmodifiable(_sessions),
     );
 

@@ -1,27 +1,19 @@
 class WorkoutSet {
+  final int? setNumber;
   final int? reps;
   final int? weight;
-  final int? distanceMeters;
-  final int? durationSeconds;
 
-  const WorkoutSet({
-    required this.reps,
-    required this.weight,
-    required this.distanceMeters,
-    required this.durationSeconds,
-  });
+  const WorkoutSet({this.setNumber, required this.reps, required this.weight});
 
   factory WorkoutSet.fromJson(Map<String, dynamic> json) => WorkoutSet(
+    setNumber: json['set_number'] as int,
     reps: json['reps'] as int?,
-    weight: json['weight_kg'] as int?,
-    distanceMeters: json['distance_meters'] as int?,
-    durationSeconds: json['duration_seconds'] as int?,
+    weight: json['weight'] as int?,
   );
 
-  Map<String, dynamic> toJson() => {
-    'reps': reps,
-    'weight_kg': weight,
-    'distance_meters': distanceMeters,
-    'duration_seconds': durationSeconds,
+  Map<String, dynamic> toJson({required int fallbackNumber}) => {
+    'set_number': setNumber ?? fallbackNumber,
+    if (reps != null) 'reps': reps,
+    if (weight != null) 'weight': weight,
   };
 }

@@ -55,7 +55,10 @@ class ProfileRepositoryImpl implements ProfileRepository {
   @override
   Future<String> getSuggestion() async {
     try {
-      final response = await _dio.get<Map<String, dynamic>>('/suggest-workout');
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/suggest-workout',
+        options: Options(receiveTimeout: const Duration(seconds: 25)),
+      );
       final data = response.data;
       if (data == null) {
         return UserStats.emptySuggestion;

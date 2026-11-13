@@ -13,10 +13,9 @@ class WorkoutSession {
 
   factory WorkoutSession.fromJson(Map<String, dynamic> json) {
     final sets = json['sets'] as List<dynamic>? ?? [];
-    final workoutType = json['workout_type'] as Map<String, dynamic>;
     return WorkoutSession(
-      exerciseTitle: workoutType['name'] as String,
-      workoutTypeId: json['workout_type_id'],
+      exerciseTitle: json['name'] as String,
+      workoutTypeId: json['id'] as int,
       sets: sets
           .map((json) => WorkoutSet.fromJson(json as Map<String, dynamic>))
           .toList(),
@@ -24,7 +23,11 @@ class WorkoutSession {
   }
 
   Map<String, dynamic> toJson() => {
-    'sets': sets.map((set) => set.toJson()).toList(),
-    'workout_type_id': workoutTypeId,
+    'id': workoutTypeId,
+    'name': exerciseTitle,
+    'sets': [
+      for (var i = 0; i < sets.length; i++)
+        sets[i].toJson(fallbackNumber: i + 1),
+    ],
   };
 }

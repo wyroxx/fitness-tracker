@@ -58,7 +58,7 @@ class WorkoutSessionWidget extends StatelessWidget {
                     children: [
                       for (int i = 0; i < session.sets.length; i++)
                         Text(
-                          'Set ${i + 1}: ${_formatSet(session.sets[i])}',
+                          'Set ${session.sets[i].setNumber ?? i + 1}: ${_formatSet(session.sets[i])}',
                           style: AppTextStyles.bodyMuted.copyWith(
                             fontWeight: FontWeight.normal,
                           ),
@@ -81,28 +81,11 @@ class WorkoutSessionWidget extends StatelessWidget {
     if (set.reps != null) {
       parts.add('${set.reps}');
     }
-    if (set.distanceMeters != null) {
-      parts.add('${set.distanceMeters}m');
-    }
-    if (set.durationSeconds != null) {
-      parts.add(_formatDuration(set.durationSeconds!));
-    }
 
     if (parts.isEmpty) {
       return 'No metrics';
     }
 
     return parts.join(' x ');
-  }
-
-  String _formatDuration(int seconds) {
-    final minutes = seconds ~/ 60;
-    final remainingSeconds = seconds % 60;
-
-    if (minutes == 0) {
-      return '${remainingSeconds}s';
-    }
-
-    return '${minutes}m ${remainingSeconds}s';
   }
 }

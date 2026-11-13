@@ -31,7 +31,7 @@ class WorkoutSessionSummaryCard extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(top: i == 0 ? 0 : 4),
               child: Text(
-                'Set ${i + 1}: ${_formatSet(session.sets[i])}',
+                'Set ${session.sets[i].setNumber ?? i + 1}: ${_formatSet(session.sets[i])}',
                 style: AppTextStyles.captionHint,
               ),
             ),
@@ -49,24 +49,7 @@ class WorkoutSessionSummaryCard extends StatelessWidget {
     if (set.reps != null) {
       parts.add('${set.reps}');
     }
-    if (set.distanceMeters != null) {
-      parts.add('${set.distanceMeters}m');
-    }
-    if (set.durationSeconds != null) {
-      parts.add(_formatDuration(set.durationSeconds!));
-    }
 
     return parts.isEmpty ? 'No metrics' : parts.join(' x ');
-  }
-
-  String _formatDuration(int seconds) {
-    final minutes = seconds ~/ 60;
-    final remainingSeconds = seconds % 60;
-
-    if (minutes == 0) {
-      return '${remainingSeconds}s';
-    }
-
-    return '${minutes}m ${remainingSeconds}s';
   }
 }

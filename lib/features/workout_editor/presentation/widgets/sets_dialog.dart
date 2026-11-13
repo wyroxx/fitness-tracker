@@ -184,12 +184,7 @@ class SetControllers {
       return null;
     }
 
-    return WorkoutSet(
-      reps: repsValue,
-      weight: weightValue,
-      distanceMeters: null,
-      durationSeconds: null,
-    );
+    return WorkoutSet(reps: repsValue, weight: weightValue);
   }
 
   void dispose() {
