@@ -10,12 +10,10 @@ class TokenRefresher {
   Future<String?>? _refreshFuture;
 
   TokenRefresher({
-    required Dio refreshDio,
-    required TokenStorage tokenStorage,
-    required Logger logger,
-  }) : _refreshDio = refreshDio,
-       _tokenStorage = tokenStorage,
-       _logger = logger;
+    required this._refreshDio,
+    required this._tokenStorage,
+    required this._logger,
+  });
 
   Future<String?> refreshAccessToken() {
     _refreshFuture ??= _refreshAccessToken();

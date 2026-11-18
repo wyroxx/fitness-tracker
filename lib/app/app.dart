@@ -1,7 +1,7 @@
 import 'package:fitness_tracker/app/theme/app_colors.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'router.dart';
 import 'theme/app_theme.dart';
@@ -16,8 +16,12 @@ class FitnessApp extends ConsumerWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      builder: (context, child) =>
-          _WebMobileViewport(child: child ?? const SizedBox.shrink()),
+      // go_router and flutter_slidable still use the SDK Material libraries.
+      // Remove this bridge once both dependencies migrate to material_ui.
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(
+        child: _WebMobileViewport(child: child ?? const SizedBox.shrink()),
+      ),
       routerConfig: router,
     );
   }

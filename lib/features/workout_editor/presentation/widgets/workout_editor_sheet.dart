@@ -7,9 +7,9 @@ import 'package:fitness_tracker/features/trainings/data/models/create_training_r
 import 'package:fitness_tracker/features/trainings/data/models/workout_session.dart';
 import 'package:fitness_tracker/features/trainings/data/trainings_repository_impl.dart';
 import 'package:fitness_tracker/features/workout_editor/presentation/widgets/workout_session_card.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WorkoutEditorSheet extends ConsumerStatefulWidget {
   const WorkoutEditorSheet({super.key});

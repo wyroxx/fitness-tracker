@@ -3,9 +3,9 @@ import 'package:fitness_tracker/core/ui/app_empty_state.dart';
 import 'package:fitness_tracker/core/ui/app_error_state.dart';
 import 'package:fitness_tracker/features/exercises/data/muscle_groups_repository_impl.dart';
 import 'package:fitness_tracker/features/exercises/presentation/widgets/muscle_card.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MuscleGroupsPage extends ConsumerWidget {
   const MuscleGroupsPage({super.key});

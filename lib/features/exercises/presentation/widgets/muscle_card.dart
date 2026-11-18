@@ -1,7 +1,7 @@
 import 'package:fitness_tracker/app/theme/app_text_styles.dart';
 import 'package:fitness_tracker/features/trainings/data/models/workout_session.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MuscleCard extends StatelessWidget {
   final int id;

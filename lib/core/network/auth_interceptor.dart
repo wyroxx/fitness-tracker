@@ -9,14 +9,11 @@ class AuthInterceptor extends Interceptor {
   final void Function() _onSessionExpired;
 
   AuthInterceptor({
-    required TokenStorage tokenStorage,
-    required Dio refreshDio,
-    required TokenRefresher tokenRefresher,
-    required void Function() onSessionExpired,
-  }) : _refreshDio = refreshDio,
-       _tokenStorage = tokenStorage,
-       _tokenRefresher = tokenRefresher,
-       _onSessionExpired = onSessionExpired;
+    required this._tokenStorage,
+    required this._refreshDio,
+    required this._tokenRefresher,
+    required this._onSessionExpired,
+  });
 
   @override
   Future<void> onRequest(

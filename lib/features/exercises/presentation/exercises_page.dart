@@ -2,9 +2,9 @@ import 'package:fitness_tracker/core/ui/app_empty_state.dart';
 import 'package:fitness_tracker/core/ui/app_error_state.dart';
 import 'package:fitness_tracker/features/exercises/data/exercises_repository_impl.dart';
 import 'package:fitness_tracker/features/exercises/presentation/widgets/exercise_card.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ExercisesPage extends ConsumerWidget {
   final int muscleGroupId;
