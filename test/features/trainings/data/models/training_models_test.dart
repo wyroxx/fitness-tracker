@@ -74,6 +74,35 @@ void main() {
     ]);
   });
 
+  test('parses and serializes whole, fractional and absent weights', () {
+    final session = WorkoutSession.fromJson({
+      'id': 7,
+      'name': 'Bench Press',
+      'sets': [
+        {'set_number': 1, 'reps': 8, 'weight': 62.5},
+        {'set_number': 2, 'reps': 8, 'weight': 60},
+        {'set_number': 3, 'reps': 12, 'weight': null},
+        {'set_number': 4, 'reps': 10},
+        {'set_number': 5, 'reps': 8, 'weight': 0},
+      ],
+    });
+
+    expect(session.sets.map((set) => set.weight), [
+      62.5,
+      60.0,
+      null,
+      null,
+      0.0,
+    ]);
+    expect(session.toJson()['sets'], [
+      {'set_number': 1, 'reps': 8, 'weight': 62.5},
+      {'set_number': 2, 'reps': 8, 'weight': 60.0},
+      {'set_number': 3, 'reps': 12},
+      {'set_number': 4, 'reps': 10},
+      {'set_number': 5, 'reps': 8, 'weight': 0.0},
+    ]);
+  });
+
   test('parses empty exercises', () {
     final training = Training.fromJson({
       'id': 1,

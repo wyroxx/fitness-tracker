@@ -32,7 +32,8 @@ class SetCard extends StatelessWidget {
             controller: weightController,
             label: 'Weight',
             suffix: 'kg',
-            width: 34,
+            width: 42,
+            allowsDecimal: true,
           ),
           _SetInput(controller: repsController, label: 'Reps', width: 28),
         ],
@@ -45,12 +46,14 @@ class _SetInput extends StatelessWidget {
   final String label;
   final String? suffix;
   final double width;
+  final bool allowsDecimal;
   final TextEditingController controller;
 
   const _SetInput({
     required this.label,
     required this.width,
     this.suffix,
+    this.allowsDecimal = false,
     required this.controller,
   });
 
@@ -74,8 +77,19 @@ class _SetInput extends StatelessWidget {
               height: 22,
               child: TextField(
                 controller: controller,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                keyboardType: allowsDecimal
+                    ? const TextInputType.numberWithOptions(decimal: true)
+                    : TextInputType.number,
+                inputFormatters: [
+                  TextInputFormatter.withFunction((oldValue, newValue) {
+                    final pattern = allowsDecimal
+                        ? RegExp(r'^\d*(?:[.,]\d*)?$')
+                        : RegExp(r'^\d*$');
+                    return pattern.hasMatch(newValue.text)
+                        ? newValue
+                        : oldValue;
+                  }),
+                ],
                 style: AppTextStyles.body.copyWith(fontSize: 13),
                 decoration: const InputDecoration(
                   isDense: true,

@@ -34,6 +34,7 @@ class _SetsDialogState extends State<_SetsDialog> {
   late final List<SetControllers> _sets;
 
   int _setCount = _minSets;
+  String? _validationError;
 
   @override
   void initState() {
@@ -61,6 +62,14 @@ class _SetsDialogState extends State<_SetsDialog> {
   }
 
   void _save() {
+    for (final (index, controllers) in _sets.indexed) {
+      final error = controllers.validationError;
+      if (error != null) {
+        setState(() => _validationError = 'Set ${index + 1}: $error');
+        return;
+      }
+    }
+
     final sets = _sets
         .map((controllers) => controllers.toWorkoutSet())
         .nonNulls
@@ -102,7 +111,19 @@ class _SetsDialogState extends State<_SetsDialog> {
               ],
             ),
             const SizedBox(height: 8),
-            Column(children: _buildSetRows()),
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(children: _buildSetRows()),
+              ),
+            ),
+            if (_validationError != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _validationError!,
+                  style: AppTextStyles.body.copyWith(color: Colors.red),
+                ),
+              ),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -176,9 +197,37 @@ class SetControllers {
   final weight = TextEditingController();
   final reps = TextEditingController();
 
+  double? get _weightValue =>
+      double.tryParse(weight.text.trim().replaceAll(',', '.'));
+
+  int? get _repsValue => int.tryParse(reps.text.trim());
+
+  String? get validationError {
+    final weightValue = _weightValue;
+    if (weight.text.trim().isNotEmpty &&
+        (weightValue == null ||
+            !weightValue.isFinite ||
+            weightValue < 0 ||
+            weightValue > 500)) {
+      return 'Weight must be between 0 and 500 kg';
+    }
+
+    final repsValue = _repsValue;
+    if (reps.text.trim().isNotEmpty &&
+        (repsValue == null || repsValue < 0 || repsValue > 100)) {
+      return 'Reps must be a whole number between 0 and 100';
+    }
+    return null;
+  }
+
   WorkoutSet? toWorkoutSet() {
-    final weightValue = int.tryParse(weight.text);
-    final repsValue = int.tryParse(reps.text);
+    final error = validationError;
+    if (error != null) {
+      throw FormatException(error);
+    }
+
+    final weightValue = _weightValue;
+    final repsValue = _repsValue;
 
     if (weightValue == null && repsValue == null) {
       return null;
