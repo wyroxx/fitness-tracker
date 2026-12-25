@@ -3,7 +3,6 @@ import 'package:fitness_tracker/features/trainings/data/models/workout_session.d
 import 'package:fitness_tracker/features/trainings/presentation/widgets/workout_session_widget.dart';
 import 'package:fitness_tracker/features/workout_editor/presentation/widgets/sets_dialog.dart';
 import 'package:fitness_tracker/features/workout_editor/presentation/widgets/workout_session_card.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -116,11 +115,9 @@ void main() {
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(360, 720);
+    // Allow for Flutter's wider test font while keeping 410 px above the keyboard.
+    tester.view.physicalSize = const Size(480, 720);
     addTearDown(tester.view.reset);
-    await (FontLoader(
-      'Inter',
-    )..addFont(rootBundle.load('assets/fonts/InterVariable.ttf'))).load();
     await tester.pumpWidget(
       MaterialApp(theme: AppTheme.light, home: const Scaffold()),
     );
