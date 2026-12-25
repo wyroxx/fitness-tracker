@@ -24,7 +24,7 @@ void main() {
                   'id': 10,
                   'name': 'Bench Press',
                   'sets': [
-                    {'set_number': 1, 'reps': 8, 'weight': 80},
+                    {'set_number': 1, 'reps': 8, 'weight': 62.5},
                   ],
                 },
               ],
@@ -42,6 +42,7 @@ void main() {
       expect(trainings, hasLength(1));
       expect(trainings.single.title, 'Push day');
       expect(trainings.single.sessions.single.workoutTypeId, 10);
+      expect(trainings.single.sessions.single.sets.single.weight, 62.5);
     });
 
     test('sends create training request body', () async {
@@ -59,7 +60,7 @@ void main() {
           WorkoutSession(
             exerciseTitle: 'Bench Press',
             workoutTypeId: 10,
-            sets: [WorkoutSet(reps: 8, weight: 80)],
+            sets: [WorkoutSet(reps: 8, weight: 62.5)],
           ),
         ],
       );
@@ -68,7 +69,25 @@ void main() {
 
       expect(adapter.requests.single.method, 'POST');
       expect(adapter.requests.single.path, '/trainings');
-      expect(adapter.requests.single.data, request.toJson());
+      expect(adapter.requests.single.data, {
+        'title': 'Push day',
+        'started_at': '2026-05-25T10:00:00.000Z',
+        'sessions': [
+          {
+            'title': 'Push day',
+            'started_at': '2026-05-25T10:00:00.000Z',
+            'exercises': [
+              {
+                'id': 10,
+                'name': 'Bench Press',
+                'sets': [
+                  {'set_number': 1, 'reps': 8, 'weight': 62.5},
+                ],
+              },
+            ],
+          },
+        ],
+      });
     });
 
     test('loads empty history', () async {

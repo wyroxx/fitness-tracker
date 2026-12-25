@@ -76,7 +76,8 @@ class WorkoutSessionWidget extends StatelessWidget {
     final parts = <String>[];
 
     if (set.weight != null) {
-      parts.add('${set.weight}kg');
+      final weight = set.weight.toString().replaceFirst(RegExp(r'\.0$'), '');
+      parts.add('${weight}kg');
     }
     if (set.reps != null) {
       parts.add('${set.reps}');
